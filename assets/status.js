@@ -9,9 +9,6 @@
 
   if (!dot || !wsState || !intervalEl || !sinceEl || !lastBeatEl || !countEl || !soundBtn || !window.ArielMonitor) return;
 
-  const HB_INTERVAL_SEC = 10;
-  intervalEl.textContent = `${HB_INTERVAL_SEC}s`;
-
   function syncSoundUI(enabled){
     soundBtn.classList.toggle("on", enabled);
     soundBtn.textContent = enabled ? "SOUND: ON" : "SOUND: OFF";
@@ -36,10 +33,15 @@
     setWsOnline(online);
   });
 
-  window.ArielMonitor.on("heartbeat", ({ count, lastBeatAt, time }) => {
+  window.ArielMonitor.on("heartbeat", ({ count, lastBeatAt, time, heartbeat_interval_seconds: heartbeatIntervalSeconds }) => {
     countEl.textContent = String(count);
     lastBeatEl.textContent = time;
     sinceEl.textContent = "0s";
+
+    const intervalSeconds = Number(heartbeatIntervalSeconds);
+    if (Number.isFinite(intervalSeconds)) {
+      intervalEl.textContent = `${intervalSeconds}s`;
+    }
 
     if (lastBeatAt) {
       const timer = () => {

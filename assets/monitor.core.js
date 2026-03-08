@@ -85,7 +85,8 @@
         emit("heartbeat", {
           count: state.beats,
           lastBeatAt: state.lastBeatAt,
-          time: data.time || new Date().toISOString()
+          time: data.time || new Date().toISOString(),
+          heartbeat_interval_seconds: data.heartbeat_interval_seconds
         });
 
         emit("wsStatus", { online: true });

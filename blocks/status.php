@@ -30,7 +30,7 @@ $isStandalone = basename(__FILE__) === basename($_SERVER['SCRIPT_FILENAME']);
     </div>
     <div class="kv">
       <div class="label">Interval</div>
-      <div class="value" id="interval">10s</div>
+      <div class="value" id="interval">—</div>
     </div>
     <div class="kv">
       <div class="label">Seconds since beat</div>
