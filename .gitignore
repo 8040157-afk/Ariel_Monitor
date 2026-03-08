@@ -1,8 +1,18 @@
-*.bak
-*.bak2
-*.bak3
-*.bak4
-*.bak5
-index_*.html
+
+# Logs
 *.log
-.env
+
+# Backup files
+*.bak
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
