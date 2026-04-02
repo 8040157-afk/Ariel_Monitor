@@ -1,0 +1,78 @@
+.wrap{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.shell{
+  width:min(980px, 92vw);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.shell-grid{
+  display:grid;
+  width:min(1200px, 96vw);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+  align-items:stretch;
+  gap:20px;
+}
+
+.left-stack{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.right-column{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+
+.card{
+  padding:22px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+/* Ensure embedded blocks behave inside a single card */
+.card > *{ min-width:0; }
+
+/* Row container for two independent cards (Heart + Status) */
+.card-row{
+  display:flex;
+  flex-direction:row;
+  gap:20px;
+  align-items:stretch;
+}
+
+.card-row > .card{
+  flex:1 1 0;
+  min-width:0;
+}
+
+/* Neon framed variant (used for Heart card) */
+.card-neon{
+  border-color: rgba(120, 255, 220, 0.22);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(120, 255, 220, 0.10) inset,
+    0 0 34px rgba(120, 255, 220, 0.10);
+}
+
+@media (max-width: 900px){
+  .shell-grid{ grid-template-columns: 1fr; }
+  .card-row{ flex-direction:column; }
+}
+
+@media (max-width: 520px){
+  .wrap{ align-items:stretch; }
+  .shell{ width:min(980px, 94vw); }
+  .shell-grid{ width:min(1200px, 94vw); }
+  .card{ padding:16px; border-radius:18px; }
+}

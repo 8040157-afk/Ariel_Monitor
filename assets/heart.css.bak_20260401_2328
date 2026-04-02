@@ -1,0 +1,26 @@
+.heart{
+  max-width:420px;
+  width:100%;
+  margin:0 auto;
+  text-align:center;
+}
+
+.heart h1{
+  margin:0 0 18px 0;
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+
+#heart{
+  font-size:120px;
+  display:inline-block;
+  transition:transform .18s ease-in-out;
+  filter: drop-shadow(0 14px 28px rgba(255,0,70,.25));
+  user-select:none;
+}
+
+.beat{ transform:scale(1.22); }
+
+.status{ margin-top:18px; font-size:18px; color:#c9d6e2; }
+#state{ font-weight:800; letter-spacing:.8px; }

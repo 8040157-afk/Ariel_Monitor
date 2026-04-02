@@ -1,6 +1,10 @@
 .status-monitor{
-  max-width:420px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
   flex:1 1 auto;
+  overflow:hidden;
 }
 
 .status-monitor .grid{

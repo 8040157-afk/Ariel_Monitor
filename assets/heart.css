@@ -1,5 +1,7 @@
 .heart{
-  flex: 0 0 420px;
+  max-width:420px;
+  width:100%;
+  margin:0 auto;
   text-align:center;
 }
 

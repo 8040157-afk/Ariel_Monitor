@@ -9,6 +9,13 @@
 
   if (!dot || !wsState || !intervalEl || !sinceEl || !lastBeatEl || !countEl || !soundBtn || !window.ArielMonitor) return;
 
+  function formatLocalClock(isoLike){
+    const d = new Date(isoLike);
+    if (Number.isNaN(d.getTime())) return "—";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
   function syncSoundUI(enabled){
     soundBtn.classList.toggle("on", enabled);
     soundBtn.textContent = enabled ? "SOUND: ON" : "SOUND: OFF";
@@ -35,7 +42,7 @@
 
   window.ArielMonitor.on("heartbeat", ({ count, lastBeatAt, time, heartbeat_interval_seconds: heartbeatIntervalSeconds }) => {
     countEl.textContent = String(count);
-    lastBeatEl.textContent = time;
+    lastBeatEl.textContent = time ? formatLocalClock(time) : "—";
     sinceEl.textContent = "0s";
 
     const intervalSeconds = Number(heartbeatIntervalSeconds);
